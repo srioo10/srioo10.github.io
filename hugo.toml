@@ -1,0 +1,35 @@
+baseURL = "https://srioo10.github.io/"
+languageCode = "en-us"
+title = "srioo's cyber journal"
+theme = "PaperMod"
+enableRobotsTXT = true
+
+[params]
+  defaultTheme = "dark"
+  ShowReadingTime = true
+  ShowCodeCopyButtons = true
+  ShowToc = true
+  ShowPostNavLinks = true
+  [params.homeInfoParams]
+    Title = "Cyber security journal"
+    Content = "Daily logs, weekly recaps and CTF writeups."
+
+[[menu.main]]
+  name = "Daily"
+  url = "/daily/"
+  weight = 1
+[[menu.main]]
+  name = "Weekly"
+  url = "/weekly/"
+  weight = 2
+[[menu.main]]
+  name = "Writeups"
+  url = "/writeups/"
+  weight = 3
+[[menu.main]]
+  name = "Tags"
+  url = "/tags/"
+  weight = 5
+
+[outputs]
+  home = ["HTML", "RSS", "JSON"]
