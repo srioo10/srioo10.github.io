@@ -1,46 +1,82 @@
-/* Terminal-style dark theme on top of PaperMod. Light mode is left as the theme ships it. */
+/* Terminal-style dark theme on top of PaperMod. Light mode keeps the theme's colours but gets the fonts. */
+:root {
+    --font-body: "IBM Plex Sans", system-ui, sans-serif;
+    --font-mono: "JetBrains Mono", ui-monospace, monospace;
+}
 :root[data-theme="dark"] {
-    --theme: #0b0f14;
-    --entry: rgba(18, 25, 33, 0.85);
-    --primary: #e6edf3;
-    --secondary: #8b98a5;
-    --tertiary: #1f2a36;
-    --content: #c9d4de;
-    --code-block-bg: #0f151c;
-    --code-bg: #16202a;
-    --border: #1e2a36;
+    --theme: #070b10;
+    --entry: rgba(14, 21, 29, 0.78);
+    --primary: #e8f0f6;
+    --secondary: #8d9bab;
+    --tertiary: #1c2733;
+    --content: #cdd7e1;
+    --code-block-bg: #0b1118;
+    --code-bg: #142029;
+    --border: #1d2b38;
     --accent: #3ddc97;
+    --accent-2: #38bdf8;
 }
 
-/* faint grid + soft glow behind everything */
-[data-theme="dark"] body {
-    background:
-        radial-gradient(ellipse at top, rgba(61, 220, 151, 0.08), transparent 60%),
-        linear-gradient(rgba(61, 220, 151, 0.035) 1px, transparent 1px) 0 0 / 32px 32px,
-        linear-gradient(90deg, rgba(61, 220, 151, 0.035) 1px, transparent 1px) 0 0 / 32px 32px,
-        var(--theme);
+/* fonts everywhere, including inside posts */
+body { font-family: var(--font-body); }
+.logo a, #menu, h1, h2, h3, h4, .post-meta, .breadcrumbs, .entry-footer, .paginav, .toc, code, pre {
+    font-family: var(--font-mono);
+}
+h1, h2, h3 { letter-spacing: -0.02em; }
+
+/* background: visible grid + two colour glows, on every page (.list beats plain body selectors) */
+html[data-theme="dark"] body,
+html[data-theme="dark"] body.list {
+    background-color: var(--theme);
+    background-image:
+        radial-gradient(900px 500px at 10% -10%, rgba(61, 220, 151, 0.18), transparent 70%),
+        radial-gradient(800px 500px at 100% 110%, rgba(56, 189, 248, 0.14), transparent 70%),
+        linear-gradient(rgba(61, 220, 151, 0.07) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(61, 220, 151, 0.07) 1px, transparent 1px);
+    background-size: auto, auto, 36px 36px, 36px 36px;
     background-attachment: fixed;
 }
-
-/* monospace headings and logo for the terminal feel */
-.logo a, .first-entry h1, .post-title, .entry-header h2, .page-header h1, .post-content h2, .post-content h3 {
-    font-family: "JetBrains Mono", "Fira Code", ui-monospace, monospace;
-    letter-spacing: -0.02em;
+/* fade the grid out toward the bottom so long posts stay calm */
+html[data-theme="dark"] body::before {
+    content: ""; position: fixed; inset: 0; z-index: -1; pointer-events: none;
+    background: linear-gradient(to bottom, transparent 40%, rgba(7, 11, 16, 0.75));
 }
+
+/* terminal touches */
 [data-theme="dark"] .logo a::before { content: "~$ "; color: var(--accent); }
+[data-theme="dark"] .logo a::after { content: "_"; color: var(--accent); animation: blink 1.1s steps(1) infinite; }
+@keyframes blink { 50% { opacity: 0; } }
 [data-theme="dark"] .post-content h2::before { content: "# "; color: var(--accent); }
+[data-theme="dark"] .post-content h3::before { content: "## "; color: var(--accent-2); }
+[data-theme="dark"] .first-entry h1, [data-theme="dark"] .post-title {
+    background: linear-gradient(90deg, var(--accent), var(--accent-2));
+    -webkit-background-clip: text; background-clip: text; color: transparent;
+}
 
-/* accent colour on links and menu */
+/* glass panels: cards on lists, and the whole article on post pages */
+[data-theme="dark"] .post-entry,
+[data-theme="dark"] .post-single {
+    background: var(--entry);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    backdrop-filter: blur(6px);
+    -webkit-backdrop-filter: blur(6px);
+}
+[data-theme="dark"] .post-single { padding: 28px clamp(16px, 4vw, 40px); margin-top: 20px; }
+[data-theme="dark"] .post-entry { transition: transform .25s ease, border-color .25s ease, box-shadow .25s ease; }
+[data-theme="dark"] .post-entry:hover { border-color: var(--accent); box-shadow: 0 0 22px rgba(61, 220, 151, 0.18); }
+
+/* links, menu, code, selection */
 [data-theme="dark"] #menu a:hover, [data-theme="dark"] #menu .active { color: var(--accent); border-bottom-color: var(--accent); }
-[data-theme="dark"] .post-content a { box-shadow: 0 1px 0 var(--accent); }
-[data-theme="dark"] .post-content a:hover { color: var(--accent); }
-
-/* post cards glow on hover */
-[data-theme="dark"] .post-entry { backdrop-filter: blur(4px); transition: transform .25s ease, border-color .25s ease, box-shadow .25s ease; }
-[data-theme="dark"] .post-entry:hover { border-color: var(--accent); box-shadow: 0 0 18px rgba(61, 220, 151, 0.15); }
-
+[data-theme="dark"] .post-content a { color: var(--accent); box-shadow: none; text-decoration: underline; text-underline-offset: 3px; }
+[data-theme="dark"] .post-content :not(pre) > code { color: var(--accent); background: var(--code-bg); }
+[data-theme="dark"] .post-content pre { border: 1px solid var(--border); }
+[data-theme="dark"] .post-content img { border-radius: 10px; border: 1px solid var(--border); }
+[data-theme="dark"] .post-tags a { border-color: var(--border); }
+[data-theme="dark"] .post-tags a:hover { border-color: var(--accent); color: var(--accent); }
 [data-theme="dark"] ::selection { background: rgba(61, 220, 151, 0.3); }
 
 @media (prefers-reduced-motion: reduce) {
     .post-entry { transition: none; }
+    [data-theme="dark"] .logo a::after { animation: none; }
 }
