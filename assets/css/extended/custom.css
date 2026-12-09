@@ -1,0 +1,46 @@
+/* Terminal-style dark theme on top of PaperMod. Light mode is left as the theme ships it. */
+:root[data-theme="dark"] {
+    --theme: #0b0f14;
+    --entry: rgba(18, 25, 33, 0.85);
+    --primary: #e6edf3;
+    --secondary: #8b98a5;
+    --tertiary: #1f2a36;
+    --content: #c9d4de;
+    --code-block-bg: #0f151c;
+    --code-bg: #16202a;
+    --border: #1e2a36;
+    --accent: #3ddc97;
+}
+
+/* faint grid + soft glow behind everything */
+[data-theme="dark"] body {
+    background:
+        radial-gradient(ellipse at top, rgba(61, 220, 151, 0.08), transparent 60%),
+        linear-gradient(rgba(61, 220, 151, 0.035) 1px, transparent 1px) 0 0 / 32px 32px,
+        linear-gradient(90deg, rgba(61, 220, 151, 0.035) 1px, transparent 1px) 0 0 / 32px 32px,
+        var(--theme);
+    background-attachment: fixed;
+}
+
+/* monospace headings and logo for the terminal feel */
+.logo a, .first-entry h1, .post-title, .entry-header h2, .page-header h1, .post-content h2, .post-content h3 {
+    font-family: "JetBrains Mono", "Fira Code", ui-monospace, monospace;
+    letter-spacing: -0.02em;
+}
+[data-theme="dark"] .logo a::before { content: "~$ "; color: var(--accent); }
+[data-theme="dark"] .post-content h2::before { content: "# "; color: var(--accent); }
+
+/* accent colour on links and menu */
+[data-theme="dark"] #menu a:hover, [data-theme="dark"] #menu .active { color: var(--accent); border-bottom-color: var(--accent); }
+[data-theme="dark"] .post-content a { box-shadow: 0 1px 0 var(--accent); }
+[data-theme="dark"] .post-content a:hover { color: var(--accent); }
+
+/* post cards glow on hover */
+[data-theme="dark"] .post-entry { backdrop-filter: blur(4px); transition: transform .25s ease, border-color .25s ease, box-shadow .25s ease; }
+[data-theme="dark"] .post-entry:hover { border-color: var(--accent); box-shadow: 0 0 18px rgba(61, 220, 151, 0.15); }
+
+[data-theme="dark"] ::selection { background: rgba(61, 220, 151, 0.3); }
+
+@media (prefers-reduced-motion: reduce) {
+    .post-entry { transition: none; }
+}
