@@ -1,0 +1,4 @@
+{{- /* Overrides PaperMod: ISO date and plain separators instead of middle dots. */ -}}
+{{- if not .Date.IsZero -}}<time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "2006-01-02" }}</time>{{- end -}}
+{{- if .Param "ShowReadingTime" }}, {{ .ReadingTime }} min read{{ end -}}
+{{- with .Section }} in <a href="{{ (site.GetPage .).RelPermalink }}">{{ . }}/</a>{{ end -}}

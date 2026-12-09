@@ -10,24 +10,23 @@ enableRobotsTXT = true
   ShowCodeCopyButtons = true
   ShowToc = true
   ShowPostNavLinks = true
-  [params.homeInfoParams]
-    Title = "Cyber security journal"
-    Content = "Daily logs, weekly recaps and CTF writeups."
+  mainSections = ["daily", "weekly", "writeups"]
+  DateFormat = "2006-01-02"
 
 [[menu.main]]
-  name = "Daily"
+  name = "daily/"
   url = "/daily/"
   weight = 1
 [[menu.main]]
-  name = "Weekly"
+  name = "weekly/"
   url = "/weekly/"
   weight = 2
 [[menu.main]]
-  name = "Writeups"
+  name = "writeups/"
   url = "/writeups/"
   weight = 3
 [[menu.main]]
-  name = "Tags"
+  name = "tags/"
   url = "/tags/"
   weight = 5
 

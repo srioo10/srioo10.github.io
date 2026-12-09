@@ -1,0 +1,59 @@
+{{- /* Overrides PaperMod's list: a shell-session home page and log-style entry rows. */ -}}
+{{- define "main" }}
+{{- $here := cond .IsHome "~" (printf "~/%s" .Section) }}
+
+{{- if .IsHome }}
+<section class="shell" aria-label="Sections">
+  <p class="cmd"><span class="ps1">srioo@journal:~$</span> ls -l</p>
+  <table class="ls">
+    {{- range site.Params.mainSections }}
+    {{- $sec := site.GetPage (printf "/%s" .) }}
+    {{- $n := len (where site.RegularPages "Section" .) }}
+    <tr>
+      <td><a href="{{ $sec.RelPermalink }}">{{ . }}/</a></td>
+      <td>{{ $n }} {{ cond (eq $n 1) "entry" "entries" }}</td>
+      <td>{{ with (where site.RegularPages "Section" .).ByDate.Reverse }}{{ (index . 0).Date.Format "2006-01-02" }}{{ else }}empty{{ end }}</td>
+    </tr>
+    {{- end }}
+  </table>
+  <p class="cmd"><span class="ps1">srioo@journal:~$</span> tail log</p>
+</section>
+{{- else }}
+<header class="page-header shell">
+  <p class="cmd"><span class="ps1">srioo@journal:{{ $here }}$</span> ls</p>
+  <h1>{{ .Title | lower }}/</h1>
+  {{- with .Description }}<p class="post-description">{{ . | markdownify }}</p>{{ end }}
+</header>
+{{- end }}
+
+{{- with .Content }}<div class="post-content md-content">{{ . }}</div>{{ end }}
+
+{{- $pages := union .RegularPages .Sections }}
+{{- if .IsHome }}{{ $pages = where site.RegularPages "Type" "in" site.Params.mainSections }}{{ end }}
+{{- $paginator := .Paginate $pages }}
+
+{{- with $paginator.Pages }}
+<ol class="log">
+  {{- range . }}
+  <li>
+    <a class="log-row" href="{{ .RelPermalink }}">
+      <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "2006-01-02" }}</time>
+      <span class="log-sec">{{ .Section }}</span>
+      <span class="log-title">{{ .Title }}{{ if .Draft }} (draft){{ end }}</span>
+      {{- with .Summary | plainify | htmlUnescape }}<span class="log-sum">{{ . | truncate 140 }}</span>{{ end }}
+    </a>
+  </li>
+  {{- end }}
+</ol>
+{{- else }}
+<p class="log-empty">Nothing logged here yet.</p>
+{{- end }}
+<p class="cmd cmd-last"><span class="ps1">srioo@journal:{{ $here }}$</span> <span class="caret" aria-hidden="true"></span></p>
+
+{{- if gt $paginator.TotalPages 1 }}
+<nav class="pagination">
+  {{- with $paginator.Prev }}<a class="prev" href="{{ .URL }}">newer</a>{{ end }}
+  {{- with $paginator.Next }}<a class="next" href="{{ .URL }}">older</a>{{ end }}
+</nav>
+{{- end }}
+{{- end }}
